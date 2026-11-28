@@ -3,9 +3,9 @@
 # if __name__ == "__main__":
 #     uvicorn.run("app.main:app", host="127.0.0.1", port=8080, reload=True)
 
-from app.core.config import get_settings
+from app.services.ingestion import load_file
+from pathlib import Path
 
-settings = get_settings()
+docs = load_file(Path("data/sample_kb/company_it_handbook.md"))
 
-print(f"App Name: {settings.app_name}")
-print(f"Open API key: {settings.openai_api_key}")
+print(docs)
