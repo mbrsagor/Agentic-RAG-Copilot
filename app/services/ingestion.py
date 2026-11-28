@@ -8,10 +8,8 @@ from langchain_community.document_loaders import PyPDFLoader, TextLoader
 
 SUPPORTED = {".pdf", ".txt", ".md", ".docx"}
 
-
-# Load file
 def load_file(path: Path) -> list[Document]:
-    suffix = Path.suffix.lower()
+    suffix = path.suffix.lower()
     if suffix == ".pdf":
         return PyPDFLoader(str(path)).load()
     if suffix in {".txt", ".md"}:
@@ -25,5 +23,9 @@ def load_file(path: Path) -> list[Document]:
 
 
 def chunk_documents(docs: Iterable[Document]) -> list[Document]:
-    splitter = RecursiveCharacterTextSplitter(chunk_size=900, chunk_overlap=120, add_start_index=True)
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=900,
+        chunk_overlap=120,
+        add_start_index=True
+    )
     return splitter.split_documents(list(docs))

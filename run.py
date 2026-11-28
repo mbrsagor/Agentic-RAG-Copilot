@@ -1,11 +1,10 @@
-# import uvicorn
-
-# if __name__ == "__main__":
-#     uvicorn.run("app.main:app", host="127.0.0.1", port=8080, reload=True)
-
-from app.services.ingestion import load_file
 from pathlib import Path
+from app.services.ingestion import load_file
 
-docs = load_file(Path("data/sample_kb/company_it_handbook.md"))
+BASE_DIR = Path(__file__).resolve().parent
+
+file_path = BASE_DIR / "app" / "data" / "sample_kb" / "company_it_handbook.md"
+
+docs = load_file(file_path)
 
 print(docs)
