@@ -1,6 +1,6 @@
 import time
 from app.core.config import get_settings
-from pinecone import Pinecone , ServerlessSpec
+from pinecone import Pinecone, ServerlessSpec
 from langchain_openai import OpenAIEmbeddings
 from langchain_pinecone import PineconeVectorStore
 
@@ -17,7 +17,6 @@ EMBEDDING_DIMENSIONS = {
     "text-embedding-ada-002": 1536,
     "all-minilm-l6-v2": 384,
 }
-
 
 
 def get_embedding_dimension(model_name: str | None = None) -> int:
@@ -43,7 +42,6 @@ def get_embedding_dimension(model_name: str | None = None) -> int:
     )
 
 
-
 def get_embeddings():
     global _embeddings
     if _embeddings is None:
@@ -54,8 +52,6 @@ def get_embeddings():
             api_key=settings.openai_api_key,
         )
     return _embeddings
-
-
 
 
 def ensure_index():
@@ -74,7 +70,9 @@ def ensure_index():
 
         if current_dimension is not None and current_dimension != desired_dimension:
             pc.delete_index(name=settings.pinecone_index_name)
-            while settings.pinecone_index_name in [x["name"] for x in pc.list_indexes()]:
+            while settings.pinecone_index_name in [
+                x["name"] for x in pc.list_indexes()
+            ]:
                 time.sleep(1)
 
     if settings.pinecone_index_name not in [x["name"] for x in pc.list_indexes()]:
@@ -90,9 +88,6 @@ def ensure_index():
     return pc.Index(settings.pinecone_index_name)
 
 
-
-
-
 def get_vectorstore():
     global _vectorstore
     if _vectorstore is None:
@@ -105,10 +100,8 @@ def get_vectorstore():
     return _vectorstore
 
 
-
 def get_retriever():
     return get_vectorstore().as_retriever(search_kwargs={"k": settings.top_k})
-
 
 
 def add_documents(chunks):
